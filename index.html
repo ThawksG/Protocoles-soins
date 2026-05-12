@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Protocoles de soins</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+  /* Styles spécifiques au hub */
+  .hub-header {
+    background: var(--teal);
+    color: white;
+    padding: 56px 20px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hub-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hub-header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hub-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .hub-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .hub-sub {
+    font-size: 14px;
+    font-weight: 300;
+    opacity: 0.75;
+    position: relative;
+    z-index: 1;
+  }
+  .hub-main {
+    padding: 20px 16px 40px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .hub-section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-xsoft);
+  }
+  .hub-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+  /* Carte protocole */
+  .proto-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    transition: all 0.2s;
+    animation: slideUp 0.4s ease both;
+    cursor: pointer;
+  }
+  .proto-card:active { transform: scale(0.99); border-color: var(--teal-mid); }
+  .proto-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .proto-info { flex: 1; }
+  .proto-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .proto-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+  .proto-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .proto-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--teal-light);
+    color: var(--teal);
+  }
+  .proto-tag.orange { background: var(--amber-light); color: var(--amber); }
+  .proto-chevron { color: var(--ink-xsoft); font-size: 20px; flex-shrink: 0; }
+
+  /* Carte "à venir" */
+  .proto-card.soon {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .proto-card.soon:active { transform: none; border-color: transparent; }
+  .soon-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--ink-xsoft);
+    border: 1px solid var(--ink-xsoft);
+    opacity: 0.6;
+  }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--teal);
+    font-family: 'DM Mono', monospace;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER HUB -->
+<div class="hub-header">
+  <div class="hub-icon">🩺</div>
+  <div class="hub-title">Protocoles de soins</div>
+  <div class="hub-sub">Patient polyhandicapé · Soins à domicile · Mai 2026</div>
+</div>
+
+<!-- CONTENU -->
+<div class="hub-main">
+
+  <!-- STATS -->
+  <div class="hub-section-label">Vue d'ensemble</div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Protocole disponible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">À venir</div>
+    </div>
+  </div>
+
+  <!-- PROTOCOLES DISPONIBLES -->
+  <div class="hub-section-label">Disponibles</div>
+
+  <a class="proto-card" href="protocole_medicaments_05_26_IA.html">
+    <div class="proto-icon">💊</div>
+    <div class="proto-info">
+      <div class="proto-title">Administration des médicaments</div>
+      <div class="proto-desc">Via sonde de gastrostomie · 5 étapes</div>
+      <div class="proto-tags">
+        <span class="proto-tag">Gastrostomie</span>
+        <span class="proto-tag orange">Débutant</span>
+      </div>
+    </div>
+    <div class="proto-chevron">›</div>
+  </a>
+
+  <!-- PROTOCOLES À VENIR -->
+  <div class="hub-section-label">À venir</div>
+
+  <div class="proto-card soon">
+    <div class="proto-icon">🍼</div>
+    <div class="proto-info">
+      <div class="proto-title">Alimentation entérale</div>
+      <div class="proto-desc">Branchement et surveillance</div>
+    </div>
+    <span class="soon-badge">Bientôt</span>
+  </div>
+
+  <div class="proto-card soon">
+    <div class="proto-icon">🔄</div>
+    <div class="proto-info">
+      <div class="proto-title">Changement du bouton de gastrostomie</div>
+      <div class="proto-desc">Procédure de remplacement</div>
+    </div>
+    <span class="soon-badge">Bientôt</span>
+  </div>
+
+  <div class="proto-card soon">
+    <div class="proto-icon">🧴</div>
+    <div class="proto-info">
+      <div class="proto-title">Soins du site de stomie</div>
+      <div class="proto-desc">Nettoyage et surveillance cutanée</div>
+    </div>
+    <span class="soon-badge">Bientôt</span>
+  </div>
+
+  <div class="proto-card soon">
+    <div class="proto-icon">🚿</div>
+    <div class="proto-info">
+      <div class="proto-title">Hygiène et nursing</div>
+      <div class="proto-desc">Toilette et soins de confort</div>
+    </div>
+    <span class="soon-badge">Bientôt</span>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">Document interne · Mai 2026</div>
+
+</body>
+</html>

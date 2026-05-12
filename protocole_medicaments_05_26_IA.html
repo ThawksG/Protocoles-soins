@@ -3,442 +3,14 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<title>Protocole · Gastrostomie</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --bg: #F7F6F2;
-    --surface: #FFFFFF;
-    --ink: #1A1A1A;
-    --ink-soft: #6B6B6B;
-    --ink-xsoft: #B0B0A8;
-    --teal: #0D7A6B;
-    --teal-light: #E6F4F1;
-    --teal-mid: #C2E8E2;
-    --amber: #C47E1A;
-    --amber-light: #FDF3E3;
-    --red: #C23B22;
-    --red-light: #FDECEA;
-    --blue: #1A5F8A;
-    --blue-light: #E8F2FA;
-    --step-done: #D4EDE9;
-    --radius: 16px;
-    --radius-sm: 10px;
-    --shadow: 0 2px 16px rgba(0,0,0,0.07);
-    --shadow-card: 0 1px 4px rgba(0,0,0,0.06), 0 4px 20px rgba(0,0,0,0.05);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── HEADER ── */
-  .header {
-    background: var(--teal);
-    color: white;
-    padding: 52px 20px 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .header::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-  }
-  .header::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: -20px;
-    width: 160px; height: 160px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-  }
-  .header-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 20px;
-    padding: 4px 12px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .header-title {
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 6px;
-  }
-  .header-sub {
-    font-size: 14px;
-    font-weight: 300;
-    opacity: 0.75;
-    margin-bottom: 20px;
-  }
-  .header-meta {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .meta-chip {
-    background: rgba(255,255,255,0.12);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 400;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .meta-chip span { opacity: 0.65; font-size: 11px; }
-
-  /* ── PROGRESS BAR ── */
-  .progress-bar {
-    background: var(--surface);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(0,0,0,0.06);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
-  }
-  .progress-text {
-    font-size: 12px;
-    color: var(--ink-soft);
-    white-space: nowrap;
-    font-family: 'DM Mono', monospace;
-  }
-  .progress-track {
-    flex: 1;
-    height: 4px;
-    background: var(--teal-mid);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--teal);
-    border-radius: 4px;
-    width: 0%;
-    transition: width 0.4s ease;
-  }
-  .progress-count {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--teal);
-    font-family: 'DM Mono', monospace;
-    white-space: nowrap;
-  }
-
-  /* ── MAIN ── */
-  .main { padding: 20px 16px 40px; max-width: 480px; margin: 0 auto; }
-
-  /* ── SECTION LABEL ── */
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 24px 0 12px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-xsoft);
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.3;
-  }
-
-  /* ── STEP CARD ── */
-  .step {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    margin-bottom: 10px;
-    overflow: hidden;
-    transition: all 0.25s ease;
-    cursor: pointer;
-    border: 1.5px solid transparent;
-    animation: slideUp 0.4s ease both;
-  }
-  .step:active { transform: scale(0.99); }
-  .step.done {
-    background: var(--step-done);
-    border-color: var(--teal-mid);
-  }
-  .step.done .step-header { opacity: 0.75; }
-
-  .step-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 16px;
-  }
-  .step-num {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--teal-light);
-    color: var(--teal);
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.25s;
-  }
-  .step.done .step-num {
-    background: var(--teal);
-    color: white;
-  }
-  .step-num-done { display: none; }
-  .step.done .step-num-num { display: none; }
-  .step.done .step-num-done { display: block; font-size: 16px; }
-
-  .step-info { flex: 1; }
-  .step-title {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-    margin-bottom: 2px;
-  }
-  .step-desc {
-    font-size: 12px;
-    color: var(--ink-soft);
-    font-weight: 300;
-  }
-  .step-chevron {
-    color: var(--ink-xsoft);
-    font-size: 18px;
-    transition: transform 0.25s;
-    flex-shrink: 0;
-  }
-  .step.open .step-chevron { transform: rotate(90deg); }
-
-  /* ── STEP BODY ── */
-  .step-body {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-  }
-  .step-body-inner {
-    padding: 0 16px 18px;
-    border-top: 1px solid rgba(0,0,0,0.06);
-    padding-top: 14px;
-  }
-
-  /* ── ACTION ITEMS ── */
-  .action-list { display: flex; flex-direction: column; gap: 8px; }
-  .action-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: var(--bg);
-    border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    line-height: 1.5;
-    font-weight: 400;
-    cursor: pointer;
-    transition: background 0.2s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .action-item:active { background: var(--teal-mid); }
-  .action-item.checked { background: var(--teal-light); }
-  .action-check {
-    width: 20px; height: 20px;
-    border-radius: 6px;
-    border: 1.5px solid var(--teal-mid);
-    background: white;
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    color: var(--teal);
-    font-size: 12px;
-  }
-  .action-item.checked .action-check {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: white;
-  }
-  .action-text { flex: 1; }
-
-  /* ── NOTE BOX ── */
-  .note {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    line-height: 1.5;
-    display: flex;
-    gap: 10px;
-  }
-  .note.info { background: var(--blue-light); color: var(--blue); }
-  .note.warn { background: var(--amber-light); color: var(--amber); }
-  .note.danger { background: var(--red-light); color: var(--red); }
-  .note-icon { font-size: 16px; flex-shrink: 0; }
-  .note-text { font-weight: 400; }
-  .note-text strong { font-weight: 600; }
-
-  /* ── VALIDATE BUTTON ── */
-  .validate-btn {
-    width: 100%;
-    margin-top: 14px;
-    padding: 13px;
-    border-radius: var(--radius-sm);
-    border: none;
-    background: var(--teal);
-    color: white;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.2s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .validate-btn:active { transform: scale(0.98); opacity: 0.9; }
-  .step.done .validate-btn {
-    background: var(--teal-light);
-    color: var(--teal);
-  }
-
-  /* ── ALERT CARD ── */
-  .alert-card {
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 10px;
-    border: 1.5px solid;
-    animation: slideUp 0.4s ease both;
-  }
-  .alert-card.danger {
-    background: var(--red-light);
-    border-color: rgba(194,59,34,0.2);
-    color: var(--red);
-  }
-  .alert-card.warn {
-    background: var(--amber-light);
-    border-color: rgba(196,126,26,0.2);
-    color: var(--amber);
-  }
-  .alert-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .alert-items {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .alert-item {
-    display: flex;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-  .alert-item::before {
-    content: '·';
-    font-weight: 700;
-    flex-shrink: 0;
-    color: inherit;
-  }
-
-  /* ── SUCCESS BANNER ── */
-  .success-banner {
-    display: none;
-    background: var(--teal);
-    color: white;
-    border-radius: var(--radius);
-    padding: 20px;
-    text-align: center;
-    margin-top: 12px;
-    animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .success-banner.visible { display: block; }
-  .success-banner .icon { font-size: 36px; margin-bottom: 8px; }
-  .success-banner h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-  .success-banner p { font-size: 13px; opacity: 0.8; font-weight: 300; }
-
-  /* ── RESET BTN ── */
-  .reset-btn {
-    width: 100%;
-    margin-top: 16px;
-    padding: 12px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--teal-mid);
-    background: transparent;
-    color: var(--teal);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .reset-btn.visible { display: flex; }
-  .reset-btn:active { background: var(--teal-light); }
-
-  /* ── FOOTER ── */
-  .footer {
-    text-align: center;
-    padding: 16px;
-    font-size: 11px;
-    color: var(--ink-xsoft);
-    line-height: 1.6;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pop {
-    from { transform: scale(0.9); opacity: 0; }
-    to   { transform: scale(1); opacity: 1; }
-  }
-</style>
+<title>Administration des médicaments · Gastrostomie</title>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
 <!-- HEADER -->
 <div class="header">
+  <a class="header-back" href="index.html">← Tous les protocoles</a>
   <div class="header-badge">🩺 Protocole de soins</div>
   <div class="header-title">Administration des médicaments via gastrostomie</div>
   <div class="header-sub">Patient polyhandicapé · Soins à domicile</div>
@@ -455,19 +27,15 @@
   <div class="progress-count" id="progressCount">0 / 5</div>
 </div>
 
-<!-- CONTENU PRINCIPAL -->
+<!-- CONTENU -->
 <div class="main">
 
-  <!-- SECTION 1 : PRÉPARATION -->
   <div class="section-label">Préparation</div>
 
   <!-- ÉTAPE 1 -->
   <div class="step" id="step-1" onclick="toggleStep(1)">
     <div class="step-header">
-      <div class="step-num">
-        <span class="step-num-num">1</span>
-        <span class="step-num-done">✓</span>
-      </div>
+      <div class="step-num"><span class="step-num-num">1</span><span class="step-num-done">✓</span></div>
       <div class="step-info">
         <div class="step-title">Lavage des mains</div>
         <div class="step-desc">Hygiène avant tout geste</div>
@@ -476,30 +44,25 @@
     </div>
     <div class="step-body" id="body-1">
       <div class="step-body-inner">
-        <div class="action-list" id="actions-1">
-          <div class="action-item" onclick="toggleAction(event, 1,1)">
+        <div class="action-list">
+          <div class="action-item" onclick="toggleAction(event, 1, 1)">
             <div class="action-check">✓</div>
             <div class="action-text">Se laver les mains avec du savon, minimum 30 secondes</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 1,2)">
+          <div class="action-item" onclick="toggleAction(event, 1, 2)">
             <div class="action-check">✓</div>
             <div class="action-text">Bien rincer et sécher avec une serviette propre</div>
           </div>
         </div>
-        <button class="validate-btn" onclick="validateStep(event, 1)">
-          <span class="btn-icon">✓</span> Valider cette étape
-        </button>
+        <button class="validate-btn" onclick="validateStep(event, 1)"><span>✓</span> Valider cette étape</button>
       </div>
     </div>
   </div>
 
-  <!-- ÉTAPE 2 : DÉGAZAGE -->
+  <!-- ÉTAPE 2 -->
   <div class="step" id="step-2" onclick="toggleStep(2)">
     <div class="step-header">
-      <div class="step-num">
-        <span class="step-num-num">2</span>
-        <span class="step-num-done">✓</span>
-      </div>
+      <div class="step-num"><span class="step-num-num">2</span><span class="step-num-done">✓</span></div>
       <div class="step-info">
         <div class="step-title">Dégazage gastrique</div>
         <div class="step-desc">Avant tout branchement</div>
@@ -508,73 +71,67 @@
     </div>
     <div class="step-body" id="body-2">
       <div class="step-body-inner">
-        <div class="action-list" id="actions-2">
-          <div class="action-item" onclick="toggleAction(event, 2,1)">
+        <div class="action-list">
+          <div class="action-item" onclick="toggleAction(event, 2, 1)">
             <div class="action-check">✓</div>
             <div class="action-text">Incliner le patient en arrière afin de surélever les jambes par rapport au haut du corps</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,2)">
+          <div class="action-item" onclick="toggleAction(event, 2, 2)">
             <div class="action-check">✓</div>
             <div class="action-text">Brancher le raccord de gaz <strong>clampé</strong> au bouton</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,3)">
+          <div class="action-item" onclick="toggleAction(event, 2, 3)">
             <div class="action-check">✓</div>
             <div class="action-text">Brancher une seringue vide au raccord</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,4)">
+          <div class="action-item" onclick="toggleAction(event, 2, 4)">
             <div class="action-check">✓</div>
             <div class="action-text">Aspirer avec la seringue tout en massant le bas-ventre dans le sens horaire</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,5)">
+          <div class="action-item" onclick="toggleAction(event, 2, 5)">
             <div class="action-check">✓</div>
             <div class="action-text">Clamper et retirer la seringue</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,6)">
+          <div class="action-item" onclick="toggleAction(event, 2, 6)">
             <div class="action-check">✓</div>
             <div class="action-text">Chasser l'air présent dans la seringue</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,7)">
+          <div class="action-item" onclick="toggleAction(event, 2, 7)">
             <div class="action-check">✓</div>
             <div class="action-text">Rebrancher la seringue et répéter tant qu'il y a des gaz</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,8)">
+          <div class="action-item" onclick="toggleAction(event, 2, 8)">
             <div class="action-check">✓</div>
             <div class="action-text">Remettre doucement tout le contenu gastrique prélevé dans l'estomac</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,9)">
+          <div class="action-item" onclick="toggleAction(event, 2, 9)">
             <div class="action-check">✓</div>
             <div class="action-text">Clamper et retirer le raccord et la seringue</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,10)">
+          <div class="action-item" onclick="toggleAction(event, 2, 10)">
             <div class="action-check">✓</div>
             <div class="action-text">Rincer la seringue et le raccord à l'eau froide ou tiède (<strong>pas d'eau chaude</strong>)</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 2,11)">
+          <div class="action-item" onclick="toggleAction(event, 2, 11)">
             <div class="action-check">✓</div>
             <div class="action-text">Mettre la seringue et le raccord à sécher</div>
           </div>
         </div>
         <div class="note info">
           <div class="note-icon">💡</div>
-          <div class="note-text"><strong>Pourquoi ?</strong> Le dégazage évacue les gaz accumulés dans l'estomac, améliore le confort du patient et prévient les régurgitations lors de l'administration.</div>
+          <div class="note-text">Le dégazage évacue les gaz accumulés dans l'estomac, améliore le confort du patient et prévient les régurgitations lors de l'administration.</div>
         </div>
-        <button class="validate-btn" onclick="validateStep(event, 2)">
-          <span class="btn-icon">✓</span> Valider cette étape
-        </button>
+        <button class="validate-btn" onclick="validateStep(event, 2)"><span>✓</span> Valider cette étape</button>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 2 : VÉRIFICATION -->
   <div class="section-label">Vérification &amp; préparation</div>
 
-  <!-- ÉTAPE 3 : PRÉPARATION GASTROSTOMIE -->
+  <!-- ÉTAPE 3 -->
   <div class="step" id="step-3" onclick="toggleStep(3)">
     <div class="step-header">
-      <div class="step-num">
-        <span class="step-num-num">3</span>
-        <span class="step-num-done">✓</span>
-      </div>
+      <div class="step-num"><span class="step-num-num">3</span><span class="step-num-done">✓</span></div>
       <div class="step-info">
         <div class="step-title">Préparation de la gastrostomie</div>
         <div class="step-desc">Test d'étanchéité du bouton</div>
@@ -583,58 +140,53 @@
     </div>
     <div class="step-body" id="body-3">
       <div class="step-body-inner">
-        <div class="action-list" id="actions-3">
-          <div class="action-item" onclick="toggleAction(event, 3,1)">
+        <div class="action-list">
+          <div class="action-item" onclick="toggleAction(event, 3, 1)">
             <div class="action-check">✓</div>
             <div class="action-text">Remplir le raccord d'eau et le clamper</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,2)">
+          <div class="action-item" onclick="toggleAction(event, 3, 2)">
             <div class="action-check">✓</div>
             <div class="action-text">Préparer 30 mL d'eau dans la seringue (sans bulles d'air)</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,3)">
+          <div class="action-item" onclick="toggleAction(event, 3, 3)">
             <div class="action-check">✓</div>
             <div class="action-text">Brancher le raccord au bouton de gastrostomie</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,4)">
+          <div class="action-item" onclick="toggleAction(event, 3, 4)">
             <div class="action-check">✓</div>
             <div class="action-text">Brancher la seringue au raccord, puis déclamper</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,5)">
+          <div class="action-item" onclick="toggleAction(event, 3, 5)">
             <div class="action-check">✓</div>
             <div class="action-text">Administrer les 30 mL d'eau lentement, sans air</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,6)">
+          <div class="action-item" onclick="toggleAction(event, 3, 6)">
             <div class="action-check">✓</div>
             <div class="action-text">Clamper, débrancher la seringue, laisser le raccord en place</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 3,7)">
+          <div class="action-item" onclick="toggleAction(event, 3, 7)">
             <div class="action-check">✓</div>
             <div class="action-text">Observer : absence de fuite autour du bouton ✓</div>
           </div>
         </div>
         <div class="note info">
           <div class="note-icon">💡</div>
-          <div class="note-text"><strong>Pourquoi cette étape ?</strong> Elle vérifie l'étanchéité du bouton et la bonne connexion du raccord. Elle prévient les erreurs avant l'administration.</div>
+          <div class="note-text">Cette étape vérifie l'étanchéité du bouton et la bonne connexion du raccord. Elle prévient les erreurs avant l'administration.</div>
         </div>
         <div class="note danger">
           <div class="note-icon">🚫</div>
           <div class="note-text"><strong>Si le bouton fuit</strong> : arrêter immédiatement, ne rien administrer, procéder au changement du bouton et prévenir l'infirmière coordinatrice.</div>
         </div>
-        <button class="validate-btn" onclick="validateStep(event, 3)">
-          <span class="btn-icon">✓</span> Valider cette étape
-        </button>
+        <button class="validate-btn" onclick="validateStep(event, 3)"><span>✓</span> Valider cette étape</button>
       </div>
     </div>
   </div>
 
-  <!-- ÉTAPE 4 : PRÉPARATION MÉDICAMENTS -->
+  <!-- ÉTAPE 4 -->
   <div class="step" id="step-4" onclick="toggleStep(4)">
     <div class="step-header">
-      <div class="step-num">
-        <span class="step-num-num">4</span>
-        <span class="step-num-done">✓</span>
-      </div>
+      <div class="step-num"><span class="step-num-num">4</span><span class="step-num-done">✓</span></div>
       <div class="step-info">
         <div class="step-title">Préparation des médicaments</div>
         <div class="step-desc">Vérification et mise en forme</div>
@@ -643,16 +195,16 @@
     </div>
     <div class="step-body" id="body-4">
       <div class="step-body-inner">
-        <div class="action-list" id="actions-4">
-          <div class="action-item" onclick="toggleAction(event, 4,1)">
+        <div class="action-list">
+          <div class="action-item" onclick="toggleAction(event, 4, 1)">
             <div class="action-check">✓</div>
             <div class="action-text">Consulter la prescription médicale correspondante</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 4,2)">
+          <div class="action-item" onclick="toggleAction(event, 4, 2)">
             <div class="action-check">✓</div>
             <div class="action-text">Vérifier : nom du médicament, dosage, voie et péremption</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 4,3)">
+          <div class="action-item" onclick="toggleAction(event, 4, 3)">
             <div class="action-check">✓</div>
             <div class="action-text">Préparer chaque médicament séparément (ne jamais mélanger)</div>
           </div>
@@ -661,23 +213,17 @@
           <div class="note-icon">⚠️</div>
           <div class="note-text"><strong>Certains médicaments ne doivent pas être écrasés</strong> (LP, gastro-résistants, gélules à microbilles). En cas de doute, contacter le pharmacien.</div>
         </div>
-        <button class="validate-btn" onclick="validateStep(event, 4)">
-          <span class="btn-icon">✓</span> Valider cette étape
-        </button>
+        <button class="validate-btn" onclick="validateStep(event, 4)"><span>✓</span> Valider cette étape</button>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 3 : ADMINISTRATION -->
   <div class="section-label">Administration</div>
 
-  <!-- ÉTAPE 5 : ADMINISTRATION -->
+  <!-- ÉTAPE 5 -->
   <div class="step" id="step-5" onclick="toggleStep(5)">
     <div class="step-header">
-      <div class="step-num">
-        <span class="step-num-num">5</span>
-        <span class="step-num-done">✓</span>
-      </div>
+      <div class="step-num"><span class="step-num-num">5</span><span class="step-num-done">✓</span></div>
       <div class="step-info">
         <div class="step-title">Administration &amp; rinçages</div>
         <div class="step-desc">Un médicament à la fois</div>
@@ -686,36 +232,36 @@
     </div>
     <div class="step-body" id="body-5">
       <div class="step-body-inner">
-        <div class="action-list" id="actions-5">
-          <div class="action-item" onclick="toggleAction(event, 5,1)">
+        <div class="action-list">
+          <div class="action-item" onclick="toggleAction(event, 5, 1)">
             <div class="action-check">✓</div>
             <div class="action-text">Administrer le 1<sup>er</sup> médicament lentement, sans forcer</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,2)">
+          <div class="action-item" onclick="toggleAction(event, 5, 2)">
             <div class="action-check">✓</div>
             <div class="action-text">Rincer avec ≈ 10 mL d'eau entre chaque médicament</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,3)">
+          <div class="action-item" onclick="toggleAction(event, 5, 3)">
             <div class="action-check">✓</div>
             <div class="action-text">Répéter pour chaque médicament (1 par 1, avec rinçage intermédiaire)</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,4)">
+          <div class="action-item" onclick="toggleAction(event, 5, 4)">
             <div class="action-check">✓</div>
             <div class="action-text">Rinçage final : <strong>minimum 40 mL</strong> d'eau après le dernier médicament</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,5)">
+          <div class="action-item" onclick="toggleAction(event, 5, 5)">
             <div class="action-check">✓</div>
             <div class="action-text">Clamper et reboucher l'embout, vérifier l'absence de fuite</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,6)">
+          <div class="action-item" onclick="toggleAction(event, 5, 6)">
             <div class="action-check">✓</div>
             <div class="action-text">Tracer dans le cahier de soins : heure, médicaments administrés, observations</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,7)">
+          <div class="action-item" onclick="toggleAction(event, 5, 7)">
             <div class="action-check">✓</div>
             <div class="action-text">Rincer la seringue à médicaments, le verre et le mortier à l'eau froide ou tiède (<strong>pas d'eau chaude</strong>)</div>
           </div>
-          <div class="action-item" onclick="toggleAction(event, 5,8)">
+          <div class="action-item" onclick="toggleAction(event, 5, 8)">
             <div class="action-check">✓</div>
             <div class="action-text">Mettre le matériel à sécher</div>
           </div>
@@ -724,14 +270,12 @@
           <div class="note-icon">✅</div>
           <div class="note-text"><strong>Prêt pour la suite.</strong> Le raccord reste en place pour le branchement de l'alimentation entérale.</div>
         </div>
-        <button class="validate-btn" onclick="validateStep(event, 5)">
-          <span class="btn-icon">✓</span> Valider cette étape
-        </button>
+        <button class="validate-btn" onclick="validateStep(event, 5)"><span>✓</span> Valider cette étape</button>
       </div>
     </div>
   </div>
 
-  <!-- ALERTES -->
+  <!-- POINTS DE VIGILANCE -->
   <div class="section-label">Points de vigilance</div>
 
   <div class="alert-card danger">
@@ -754,7 +298,6 @@
     </div>
   </div>
 
-  <!-- SUCCÈS -->
   <div class="success-banner" id="successBanner">
     <div class="icon">🎉</div>
     <h3>Protocole complété</h3>
@@ -765,112 +308,11 @@
 
 </div>
 
-<!-- FOOTER -->
-<div class="footer">
-  Document interne · Mai 2026
-</div>
+<div class="footer">Document interne · Mai 2026</div>
 
-<script>
-  const TOTAL_STEPS = 5;
-  let stepStates = { 1: false, 2: false, 3: false, 4: false, 5: false };
-  let openStep = null;
+<!-- Nombre d'étapes (à adapter pour chaque protocole) -->
+<script>const TOTAL_STEPS = 5;</script>
+<script src="script.js"></script>
 
-  function toggleStep(n) {
-    const body = document.getElementById('body-' + n);
-    const el = document.getElementById('step-' + n);
-    if (openStep === n) {
-      body.style.maxHeight = '0';
-      el.classList.remove('open');
-      openStep = null;
-    } else {
-      if (openStep) {
-        const prev = document.getElementById('body-' + openStep);
-        const prevEl = document.getElementById('step-' + openStep);
-        prev.style.maxHeight = '0';
-        prevEl.classList.remove('open');
-      }
-      body.style.maxHeight = body.scrollHeight + 'px';
-      el.classList.add('open');
-      openStep = n;
-      setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
-    }
-  }
-
-  function toggleAction(e, step, action) {
-    e.stopPropagation();
-    const item = e.currentTarget;
-    item.classList.toggle('checked');
-    // Re-measure height since content may not change but let's keep it
-    const body = document.getElementById('body-' + step);
-    if (body.style.maxHeight && body.style.maxHeight !== '0px') {
-      body.style.maxHeight = body.scrollHeight + 'px';
-    }
-  }
-
-  function validateStep(e, n) {
-    e.stopPropagation();
-    const el = document.getElementById('step-' + n);
-    const body = document.getElementById('body-' + n);
-    const btn = e.currentTarget;
-    stepStates[n] = !stepStates[n];
-
-    if (stepStates[n]) {
-      el.classList.add('done');
-      btn.innerHTML = '<span>✓</span> Étape validée';
-      // Close after short delay
-      setTimeout(() => {
-        body.style.maxHeight = '0';
-        el.classList.remove('open');
-        openStep = null;
-        // Auto-open next
-        const next = n + 1;
-        if (next <= TOTAL_STEPS && !stepStates[next]) {
-          setTimeout(() => toggleStep(next), 300);
-        }
-      }, 350);
-    } else {
-      el.classList.remove('done');
-      btn.innerHTML = '<span class="btn-icon">✓</span> Valider cette étape';
-    }
-    updateProgress();
-  }
-
-  function updateProgress() {
-    const done = Object.values(stepStates).filter(Boolean).length;
-    const pct = (done / TOTAL_STEPS) * 100;
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressCount').textContent = done + ' / ' + TOTAL_STEPS;
-    const banner = document.getElementById('successBanner');
-    const resetBtn = document.getElementById('resetBtn');
-    if (done === TOTAL_STEPS) {
-      banner.classList.add('visible');
-      resetBtn.classList.add('visible');
-      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } else {
-      banner.classList.remove('visible');
-      resetBtn.classList.remove('visible');
-    }
-  }
-
-  function resetAll() {
-    for (let i = 1; i <= 5; i++) {
-      stepStates[i] = false;
-      const el = document.getElementById('step-' + i);
-      const body = document.getElementById('body-' + i);
-      el.classList.remove('done', 'open');
-      body.style.maxHeight = '0';
-      const btn = el.querySelector('.validate-btn');
-      if (btn) btn.innerHTML = '<span class="btn-icon">✓</span> Valider cette étape';
-      // Uncheck all action items
-      el.querySelectorAll('.action-item').forEach(a => a.classList.remove('checked'));
-    }
-    openStep = null;
-    updateProgress();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // Open first step on load
-  setTimeout(() => toggleStep(1), 400);
-</script>
 </body>
 </html>
